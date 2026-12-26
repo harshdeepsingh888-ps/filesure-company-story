@@ -1,0 +1,512 @@
+{
+  "company": "Tarangini Packaging Private Limited",
+  "filings": [
+    {
+      "id": "S1001",
+      "form": "Incorporation",
+      "filed": "2016-07-11",
+      "coversFy": null,
+      "storyFy": "2016-17",
+      "raw": {
+        "id": "S1001",
+        "form": "Incorporation",
+        "filed": "2016-07-11",
+        "financial_year": null,
+        "directors": [
+          "Meera Joshi",
+          "Arvind Rao"
+        ],
+        "capital_inr": 100000
+      }
+    },
+    {
+      "id": "S1014",
+      "form": "Accounts",
+      "filed": "2017-10-28",
+      "coversFy": "2016-17",
+      "storyFy": "2016-17",
+      "raw": {
+        "id": "S1014",
+        "form": "Accounts",
+        "filed": "2017-10-28",
+        "financial_year": "2016-17",
+        "unit": "rupees",
+        "revenue": 1840000,
+        "profit": -310000
+      }
+    },
+    {
+      "id": "S1015",
+      "form": "Annual return",
+      "filed": "2017-11-26",
+      "coversFy": "2016-17",
+      "storyFy": "2016-17",
+      "raw": {
+        "id": "S1015",
+        "form": "Annual return",
+        "filed": "2017-11-26",
+        "financial_year": "2016-17",
+        "shareholders": 2
+      }
+    },
+    {
+      "id": "S1042",
+      "form": "Accounts",
+      "filed": "2018-10-30",
+      "coversFy": "2017-18",
+      "storyFy": "2017-18",
+      "raw": {
+        "id": "S1042",
+        "form": "Accounts",
+        "filed": "2018-10-30",
+        "financial_year": "2017-18",
+        "unit": "lakhs",
+        "revenue": 96.4,
+        "profit": 4.1
+      }
+    },
+    {
+      "id": "S1043",
+      "form": "Annual return",
+      "filed": "2018-11-29",
+      "coversFy": "2017-18",
+      "storyFy": "2017-18",
+      "raw": {
+        "id": "S1043",
+        "form": "Annual return",
+        "filed": "2018-11-29",
+        "financial_year": "2017-18",
+        "shareholders": 2
+      }
+    },
+    {
+      "id": "S1077",
+      "form": "Share allotment",
+      "filed": "2019-02-15",
+      "coversFy": null,
+      "storyFy": "2018-19",
+      "raw": {
+        "id": "S1077",
+        "form": "Share allotment",
+        "filed": "2019-02-15",
+        "financial_year": null,
+        "shares": 15000,
+        "raised_inr": 4500000
+      }
+    },
+    {
+      "id": "S1081",
+      "form": "Accounts",
+      "filed": "2019-10-29",
+      "coversFy": "2018-19",
+      "storyFy": "2018-19",
+      "raw": {
+        "id": "S1081",
+        "form": "Accounts",
+        "filed": "29/10/2019",
+        "financial_year": "2018-19",
+        "unit": "lakhs",
+        "revenue": 214.7,
+        "profit": 18.2
+      }
+    },
+    {
+      "id": "S1190",
+      "form": "Loan repaid",
+      "filed": "2019-06-30",
+      "coversFy": null,
+      "storyFy": "2019-20",
+      "raw": {
+        "id": "S1190",
+        "form": "Loan repaid",
+        "filed": "2019-06-30",
+        "financial_year": null,
+        "lender": "Sample Bank",
+        "amount_inr": 12000000
+      },
+      "dateDisputed": true,
+      "showAfter": "S1102"
+    },
+    {
+      "id": "S1102",
+      "form": "Loan registered",
+      "filed": "2020-01-20",
+      "coversFy": null,
+      "storyFy": "2019-20",
+      "raw": {
+        "id": "S1102",
+        "form": "Loan registered",
+        "filed": "2020-01-20",
+        "financial_year": null,
+        "lender": "Sample Bank",
+        "amount_inr": 12000000
+      }
+    },
+    {
+      "id": "S1129",
+      "form": "Accounts",
+      "filed": "2021-01-12",
+      "coversFy": "2019-20",
+      "storyFy": "2019-20",
+      "raw": {
+        "id": "S1129",
+        "form": "Accounts",
+        "filed": "2021-01-12",
+        "financial_year": "2019-20",
+        "unit": "lakhs",
+        "revenue": 198.3,
+        "profit": -22.6
+      }
+    },
+    {
+      "id": "S1130",
+      "form": "Director left",
+      "filed": "2020-12-02",
+      "coversFy": null,
+      "storyFy": "2020-21",
+      "raw": {
+        "id": "S1130",
+        "form": "Director left",
+        "filed": "2020-12-02",
+        "financial_year": null,
+        "name": "Arvind Rao"
+      }
+    },
+    {
+      "id": "S1131",
+      "form": "Director joined",
+      "filed": "2020-12-02",
+      "coversFy": null,
+      "storyFy": "2020-21",
+      "raw": {
+        "id": "S1131",
+        "form": "Director joined",
+        "filed": "2020-12-02",
+        "financial_year": null,
+        "name": "Farah Khan"
+      }
+    },
+    {
+      "id": "S1166",
+      "form": "Accounts",
+      "filed": "2022-10-27",
+      "coversFy": "2021-22",
+      "storyFy": "2021-22",
+      "raw": {
+        "id": "S1166",
+        "form": "Accounts",
+        "filed": "2022-10-27",
+        "financial_year": "2021-22",
+        "unit": "lakhs",
+        "revenue": 402.9,
+        "profit": 31.5
+      },
+      "supersededBy": "S1171"
+    },
+    {
+      "id": "S1171",
+      "form": "Accounts",
+      "filed": "2022-12-15",
+      "coversFy": "2021-22",
+      "storyFy": "2021-22",
+      "raw": {
+        "id": "S1171",
+        "form": "Accounts",
+        "filed": "2022-12-15",
+        "financial_year": "2021-22",
+        "unit": "lakhs",
+        "revenue": 412.9,
+        "profit": 29.8,
+        "note": "Revised"
+      }
+    },
+    {
+      "id": "S1204",
+      "form": "Accounts",
+      "filed": "2023-10-29",
+      "coversFy": "2022-23",
+      "storyFy": "2022-23",
+      "raw": {
+        "id": "S1204",
+        "form": "Accounts",
+        "filed": "2023-10-29",
+        "financial_year": "2022-23",
+        "unit": "crores",
+        "revenue": 6.38,
+        "profit": 0.54
+      }
+    },
+    {
+      "id": "S1205",
+      "form": "Annual return",
+      "filed": "2023-11-28",
+      "coversFy": "2022-23",
+      "storyFy": "2022-23",
+      "raw": {
+        "id": "S1205",
+        "form": "Annual return",
+        "filed": "2023-11-28",
+        "financial_year": "2022-23",
+        "shareholders": 5
+      }
+    },
+    {
+      "id": "S1239",
+      "form": "Accounts",
+      "filed": "2024-10-30",
+      "coversFy": "2023-24",
+      "storyFy": "2023-24",
+      "raw": {
+        "id": "S1239",
+        "form": "Accounts",
+        "filed": "2024-10-30",
+        "financial_year": "2023-24",
+        "unit": "lakhs",
+        "revenue": 8.91,
+        "profit": 0.77
+      }
+    },
+    {
+      "id": "S1266",
+      "form": "Accounts",
+      "filed": "2025-10-30",
+      "coversFy": "2024-25",
+      "storyFy": "2024-25",
+      "raw": {
+        "id": "S1266",
+        "form": "Accounts",
+        "filed": "2025-10-30",
+        "financial_year": "2024-25",
+        "unit": "lakhs",
+        "revenue": 1124.6,
+        "profit": 102.3
+      }
+    }
+  ],
+  "years": [
+    {
+      "fy": "2016-17",
+      "status": "reported",
+      "filingId": "S1014",
+      "revenue": 1840000,
+      "profit": -310000,
+      "revenueGrowthPct": null,
+      "statedUnit": "rupees",
+      "usedUnit": "rupees"
+    },
+    {
+      "fy": "2017-18",
+      "status": "reported",
+      "filingId": "S1042",
+      "revenue": 9640000,
+      "profit": 410000,
+      "revenueGrowthPct": 423.9,
+      "statedUnit": "lakhs",
+      "usedUnit": "lakhs"
+    },
+    {
+      "fy": "2018-19",
+      "status": "reported",
+      "filingId": "S1081",
+      "revenue": 21470000,
+      "profit": 1820000,
+      "revenueGrowthPct": 122.7,
+      "statedUnit": "lakhs",
+      "usedUnit": "lakhs"
+    },
+    {
+      "fy": "2019-20",
+      "status": "reported",
+      "filingId": "S1129",
+      "revenue": 19830000,
+      "profit": -2260000,
+      "revenueGrowthPct": -7.6,
+      "statedUnit": "lakhs",
+      "usedUnit": "lakhs"
+    },
+    {
+      "fy": "2020-21",
+      "status": "missing",
+      "filingId": null,
+      "revenue": null,
+      "profit": null,
+      "revenueGrowthPct": null,
+      "statedUnit": null,
+      "usedUnit": null
+    },
+    {
+      "fy": "2021-22",
+      "status": "reported",
+      "filingId": "S1171",
+      "revenue": 41290000,
+      "profit": 2980000,
+      "revenueGrowthPct": null,
+      "statedUnit": "lakhs",
+      "usedUnit": "lakhs"
+    },
+    {
+      "fy": "2022-23",
+      "status": "reported",
+      "filingId": "S1204",
+      "revenue": 63800000,
+      "profit": 5400000,
+      "revenueGrowthPct": 54.5,
+      "statedUnit": "crores",
+      "usedUnit": "crores"
+    },
+    {
+      "fy": "2023-24",
+      "status": "corrected",
+      "filingId": "S1239",
+      "revenue": 89100000,
+      "profit": 7700000,
+      "revenueGrowthPct": 39.7,
+      "statedUnit": "lakhs",
+      "usedUnit": "crores"
+    },
+    {
+      "fy": "2024-25",
+      "status": "reported",
+      "filingId": "S1266",
+      "revenue": 112460000,
+      "profit": 10230000,
+      "revenueGrowthPct": 26.2,
+      "statedUnit": "lakhs",
+      "usedUnit": "lakhs"
+    }
+  ],
+  "issues": [
+    {
+      "rule": "unit-corrected",
+      "kind": "corrected",
+      "title": "FY 2023-24 accounts look like they use the wrong unit",
+      "found": "As filed in lakhs, this gives revenue ₹8.91 lakh, against ₹6.38 crore in FY 2022-23 and ₹11.25 crore in FY 2024-25.",
+      "handled": "Read the figures as crores: revenue ₹8.91 crore, profit ₹77 lakh. This is our assumption, so check it against the original filing.",
+      "filingIds": [
+        "S1239"
+      ],
+      "fys": [
+        "2023-24"
+      ],
+      "affectsGrowth": true
+    },
+    {
+      "rule": "several-versions",
+      "kind": "flagged",
+      "title": "FY 2021-22 accounts were filed twice",
+      "found": "S1166 (27 Oct 2022): revenue ₹4.03 crore, profit ₹31.5 lakh. S1171 (15 Dec 2022): revenue ₹4.13 crore, profit ₹29.8 lakh.",
+      "handled": "Used S1171, the latest one, which is marked \"Revised\".",
+      "filingIds": [
+        "S1166",
+        "S1171"
+      ],
+      "fys": [
+        "2021-22"
+      ],
+      "affectsGrowth": false
+    },
+    {
+      "rule": "missing-accounts",
+      "kind": "flagged",
+      "title": "No accounts for FY 2020-21",
+      "found": "There are accounts before and after, but none for this period in the file.",
+      "handled": "Left as a gap. We did not estimate figures or calculate growth across it.",
+      "filingIds": [],
+      "fys": [
+        "2020-21"
+      ],
+      "affectsGrowth": false
+    },
+    {
+      "rule": "missing-returns",
+      "kind": "flagged",
+      "title": "No annual return for 6 of 9 years",
+      "found": "Missing for FY 2018-19, 2019-20, 2020-21, 2021-22, 2023-24, 2024-25.",
+      "handled": "Shareholder numbers are shown only for the years that have a return.",
+      "filingIds": [],
+      "fys": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ],
+      "affectsGrowth": false
+    },
+    {
+      "rule": "loan-order",
+      "kind": "flagged",
+      "title": "Loan shows as repaid before it was registered",
+      "found": "Repaid 30 Jun 2019 (S1190), but registered 20 Jan 2020 (S1102). S1190 falls between filings dated 15 Dec 2022 and 29 Oct 2023, so the real date may be in that period.",
+      "handled": "Kept the date as filed, marked it as disputed, and placed the repayment after the registration on the timeline. Check the repayment filing.",
+      "filingIds": [
+        "S1190",
+        "S1102"
+      ],
+      "fys": [],
+      "affectsGrowth": false
+    },
+    {
+      "rule": "date-format",
+      "kind": "cleaned",
+      "title": "Dates written in different formats",
+      "found": "S1081 did not use the YYYY-MM-DD format.",
+      "handled": "Read as day/month/year and converted to the same format as the rest.",
+      "filingIds": [
+        "S1081"
+      ],
+      "fys": [],
+      "affectsGrowth": false
+    },
+    {
+      "rule": "duplicate",
+      "kind": "cleaned",
+      "title": "S1081 was listed twice",
+      "found": "Extra copies of S1081 have the same details as the first.",
+      "handled": "Counted once.",
+      "filingIds": [
+        "S1081"
+      ],
+      "fys": [],
+      "affectsGrowth": false
+    },
+    {
+      "rule": "list-order",
+      "kind": "cleaned",
+      "title": "Filings were not listed in date order",
+      "found": "S1130, S1131, S1190 came after filings with a later date.",
+      "handled": "Sorted by financial year, then by filing date.",
+      "filingIds": [
+        "S1130",
+        "S1131",
+        "S1190"
+      ],
+      "fys": [],
+      "affectsGrowth": false
+    },
+    {
+      "rule": "mixed-units",
+      "kind": "cleaned",
+      "title": "Accounts use different units",
+      "found": "Figures are given in rupees, lakhs, crores.",
+      "handled": "Converted everything to rupees before comparing years.",
+      "filingIds": [
+        "S1014",
+        "S1042",
+        "S1081",
+        "S1129",
+        "S1166",
+        "S1171",
+        "S1204",
+        "S1239",
+        "S1266"
+      ],
+      "fys": [],
+      "affectsGrowth": false
+    }
+  ],
+  "skipped": [],
+  "issueCount": 5,
+  "growthIssueCount": 1
+}
