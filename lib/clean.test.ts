@@ -137,6 +137,21 @@ describe("dates, money and bad records", () => {
     expect(report.skipped.map((s) => s.position)).toEqual([2, 3, 4]);
   });
 
+  test("says so when the latest accounts can't be read", () => {
+    const [a, b, c] = accounts({ revenue: 100, profit: 5 }, { revenue: 120, profit: 6 }, { revenue: 1, profit: 1, unit: "millions" });
+    const report = clean([a, b, c]);
+    expect(report.unreadLatest).toBe("FY 2017-18 accounts");
+    expect(report.growthIssueCount).toBe(1);
+    expect(clean([a, b, { ...c, financial_year: "last year" }]).unreadLatest).toBe("newest accounts");
+  });
+
+  test("an unreadable older year does not count as the latest", () => {
+    const [a, b, c] = accounts({ revenue: 100, profit: 5 }, { revenue: 1, profit: 1, unit: "millions" }, { revenue: 120, profit: 6 });
+    const report = clean([a, b, c]);
+    expect(report.unreadLatest).toBeNull();
+    expect(report.years.map((y) => y.status)).toEqual(["reported", "missing", "reported"]);
+  });
+
   test("explains files it can't use instead of crashing", () => {
     expect(cleanFilings(null)).toMatchObject({ ok: false, error: "wrong-structure" });
     expect(cleanFilings({ filings: [] })).toMatchObject({ ok: false, error: "no-filings" });

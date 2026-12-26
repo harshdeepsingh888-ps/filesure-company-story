@@ -38,7 +38,12 @@ export type Issue = {
   affectsGrowth: boolean; // touches the latest year or the one before it
 };
 
-export type Skipped = { position: number; id: string | null; reason: string };
+export type Skipped = {
+  position: number;
+  id: string | null;
+  reason: string;
+  accounts?: { fy: string | null; filed: string | null }; // set for accounts, with whatever we could read
+};
 
 export type Report = {
   company: string;
@@ -46,6 +51,7 @@ export type Report = {
   years: Year[]; // oldest first, with gaps kept in
   issues: Issue[];
   skipped: Skipped[];
+  unreadLatest: string | null; // e.g. "FY 2023-24 accounts", if the newest ones were skipped
   issueCount: number; // corrected + flagged, for the verdict line
   growthIssueCount: number;
 };

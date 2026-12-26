@@ -32,6 +32,7 @@ export function cleanFilings(input: unknown): CleanResult {
   addGrowth(years);
   flagMissingReturns(filings, years, issues);
   flagLoanOrder(filings, issues);
+  const unreadLatest = flagUnreadLatest(skipped, filings, years, issues);
 
   const finalIssues = markGrowthIssues(issues, years);
   const counted = finalIssues.filter((issue) => issue.kind !== "cleaned");
@@ -44,6 +45,7 @@ export function cleanFilings(input: unknown): CleanResult {
       years,
       issues: finalIssues,
       skipped,
+      unreadLatest,
       issueCount: counted.length,
       growthIssueCount: counted.filter((issue) => issue.affectsGrowth).length,
     },
@@ -59,7 +61,11 @@ function readFilings(records: unknown[], issues: NewIssue[]) {
 
   records.forEach((record, index) => {
     const id = isObject(record) && typeof record.id === "string" ? record.id : null;
-    const skip = (reason: string) => skipped.push({ position: index + 1, id, reason });
+    const accounts =
+      isObject(record) && record.form === "Accounts"
+        ? { fy: isFy(record.financial_year) ? record.financial_year : null, filed: parseDate(record.filed) }
+        : undefined;
+    const skip = (reason: string) => skipped.push({ position: index + 1, id, reason, accounts });
 
     if (!isObject(record)) return skip("Not a filing record");
     if (!id) return skip("No filing ID");
@@ -249,7 +255,7 @@ function buildYears(filings: Filing[], issues: NewIssue[]): Year[] {
       rule: "missing-accounts",
       kind: "flagged",
       title: `No accounts for FY ${gaps.join(", ")}`,
-      found: "There are accounts before and after, but none for this period in the file.",
+      found: "There are accounts before and after, but none we could use for this period.",
       handled: "Left as a gap. We did not estimate figures or calculate growth across it.",
       filingIds: [],
       fys: gaps,
@@ -450,6 +456,37 @@ function flagLoanOrder(filings: Filing[], issues: NewIssue[]) {
   }
 }
 
+/**
+ * If the newest accounts were skipped, the figures come from an older year, so say so.
+ * "Newest" means a later financial year or, if that can't be read, a later filing date.
+ */
+function flagUnreadLatest(skipped: Skipped[], filings: Filing[], years: Year[], issues: NewIssue[]): string | null {
+  const latestFy = years.at(-1)?.fy ?? "";
+  const lastFiled = filings.findLast((filing) => filing.form === "Accounts")?.filed ?? "";
+  const unread = skipped.filter(({ accounts }) => {
+    if (!accounts) return false;
+    if (accounts.fy) return accounts.fy > latestFy;
+    return latestFy === "" || (accounts.filed !== null && accounts.filed > lastFiled);
+  });
+  if (unread.length === 0) return null;
+
+  const fys = [...new Set(unread.flatMap(({ accounts }) => accounts!.fy ?? []))].sort();
+  const name = fys.length > 0 ? `FY ${listIds(fys)} accounts` : "newest accounts";
+  const reasons = unread.slice(0, 3).map((record) => `${record.id ?? `Record ${record.position}`}: ${record.reason}`);
+  issues.push({
+    rule: "latest-unread",
+    kind: "flagged",
+    title: `We couldn't read the ${name}`,
+    found: `${reasons.join(". ")}.`,
+    handled: latestFy
+      ? `Used FY ${latestFy}, the latest year we could read. The company's current figures may be different.`
+      : "No revenue or profit is shown.",
+    filingIds: [],
+    fys,
+  });
+  return name;
+}
+
 /** Filing IDs seem to go up over time, so the neighbours' dates hint at the real one. */
 function idHint(filing: Filing, byId: Filing[]): string {
   const position = byId.indexOf(filing);
@@ -459,7 +496,10 @@ function idHint(filing: Filing, byId: Filing[]): string {
   return ` ${filing.id} falls between filings dated ${formatDate(before.filed)} and ${formatDate(after.filed)}, so the real date may be in that period.`;
 }
 
-/** Latest growth uses two years, so an issue affects it only if it changes one of those. Most important first. */
+/**
+ * Latest growth uses two years, so an issue affects it only if it changes one of those,
+ * or if the real latest year is missing. Most important first.
+ */
 function markGrowthIssues(issues: NewIssue[], years: Year[]): Issue[] {
   const growthYears = years.slice(-2).map((year) => year.fy);
   const rank = (issue: Issue) =>
@@ -469,7 +509,7 @@ function markGrowthIssues(issues: NewIssue[], years: Year[]): Issue[] {
     affectsGrowth:
       issue.kind !== "cleaned" &&
       issue.rule !== "missing-returns" && // shareholder data, not revenue
-      issue.fys.some((fy) => growthYears.includes(fy)),
+      (issue.rule === "latest-unread" || issue.fys.some((fy) => growthYears.includes(fy))),
   }));
   return marked.sort((a, b) => rank(a) - rank(b));
 }

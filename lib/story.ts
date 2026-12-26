@@ -6,9 +6,18 @@ import type { Filing, Report, Unit, Year } from "./types";
 // ---------- Verdict ----------
 
 export function verdict(report: Report): string {
+  const { unreadLatest } = report;
   const latest = report.years.at(-1); // the last year always has accounts
-  if (!latest) return "This file has no accounts, so there is no revenue or profit to judge.";
+  if (!latest) {
+    return unreadLatest
+      ? `We couldn't read the ${unreadLatest}, so there is no revenue or profit to judge.`
+      : "This file has no accounts, so there is no revenue or profit to judge.";
+  }
+  const warning = unreadLatest ? `We couldn't read the ${unreadLatest}, so this is based on FY ${latest.fy}. ` : "";
+  return warning + judge(report, latest);
+}
 
+function judge(report: Report, latest: Year): string {
   const growth = latest.revenueGrowthPct;
   const profitable = latest.profit! > 0;
   const mark = report.growthIssueCount > 0 ? "*" : "";

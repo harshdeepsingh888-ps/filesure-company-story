@@ -409,7 +409,7 @@
       "rule": "missing-accounts",
       "kind": "flagged",
       "title": "No accounts for FY 2020-21",
-      "found": "There are accounts before and after, but none for this period in the file.",
+      "found": "There are accounts before and after, but none we could use for this period.",
       "handled": "Left as a gap. We did not estimate figures or calculate growth across it.",
       "filingIds": [],
       "fys": [
@@ -507,6 +507,7 @@
     }
   ],
   "skipped": [],
+  "unreadLatest": null,
   "issueCount": 5,
   "growthIssueCount": 1
 }

@@ -14,7 +14,7 @@ export default function KeyNumbers({ report }: { report: Report }) {
   return (
     <section aria-labelledby="key-numbers">
       <h2 id="key-numbers">
-        Key numbers <small>FY {latest.fy}, from filing <FilingLink id={latest.filingId!} /></small>
+        Key numbers <small>FY {latest.fy}{report.unreadLatest && ", the latest we could read"}, from filing <FilingLink id={latest.filingId!} /></small>
       </h2>
       <dl className="stats card">
         <div>
