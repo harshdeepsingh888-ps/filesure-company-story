@@ -292,7 +292,8 @@
       "profit": -310000,
       "revenueGrowthPct": null,
       "statedUnit": "rupees",
-      "usedUnit": "rupees"
+      "usedUnit": "rupees",
+      "partialFrom": "2016-07-11"
     },
     {
       "fy": "2017-18",
@@ -300,9 +301,10 @@
       "filingId": "S1042",
       "revenue": 9640000,
       "profit": 410000,
-      "revenueGrowthPct": 423.9,
+      "revenueGrowthPct": null,
       "statedUnit": "lakhs",
-      "usedUnit": "lakhs"
+      "usedUnit": "lakhs",
+      "partialFrom": null
     },
     {
       "fy": "2018-19",
@@ -312,7 +314,8 @@
       "profit": 1820000,
       "revenueGrowthPct": 122.7,
       "statedUnit": "lakhs",
-      "usedUnit": "lakhs"
+      "usedUnit": "lakhs",
+      "partialFrom": null
     },
     {
       "fy": "2019-20",
@@ -322,7 +325,8 @@
       "profit": -2260000,
       "revenueGrowthPct": -7.6,
       "statedUnit": "lakhs",
-      "usedUnit": "lakhs"
+      "usedUnit": "lakhs",
+      "partialFrom": null
     },
     {
       "fy": "2020-21",
@@ -332,7 +336,8 @@
       "profit": null,
       "revenueGrowthPct": null,
       "statedUnit": null,
-      "usedUnit": null
+      "usedUnit": null,
+      "partialFrom": null
     },
     {
       "fy": "2021-22",
@@ -342,7 +347,8 @@
       "profit": 2980000,
       "revenueGrowthPct": null,
       "statedUnit": "lakhs",
-      "usedUnit": "lakhs"
+      "usedUnit": "lakhs",
+      "partialFrom": null
     },
     {
       "fy": "2022-23",
@@ -352,7 +358,8 @@
       "profit": 5400000,
       "revenueGrowthPct": 54.5,
       "statedUnit": "crores",
-      "usedUnit": "crores"
+      "usedUnit": "crores",
+      "partialFrom": null
     },
     {
       "fy": "2023-24",
@@ -362,7 +369,8 @@
       "profit": 7700000,
       "revenueGrowthPct": 39.7,
       "statedUnit": "lakhs",
-      "usedUnit": "crores"
+      "usedUnit": "crores",
+      "partialFrom": null
     },
     {
       "fy": "2024-25",
@@ -372,7 +380,8 @@
       "profit": 10230000,
       "revenueGrowthPct": 26.2,
       "statedUnit": "lakhs",
-      "usedUnit": "lakhs"
+      "usedUnit": "lakhs",
+      "partialFrom": null
     }
   ],
   "issues": [
@@ -505,6 +514,12 @@
       "fys": [],
       "affectsGrowth": false
     }
+  ],
+  "alsoChecked": [
+    "name spellings",
+    "directors named after leaving",
+    "filing dates against financial years",
+    "numbers stored as text"
   ],
   "skipped": [],
   "unreadLatest": null,

@@ -14,8 +14,9 @@ export default function Timeline({ report }: { report: Report }) {
       <ol className="timeline">
         {buildTimeline(report).map((year) => (
           <li key={year.fy} className={year.missing ? "timeline-year missing" : "timeline-year"}>
-            <h3>FY {year.fy}</h3>
+            <h3>FY {year.fy} {year.partial && <span className="tag">Partial year</span>}</h3>
             {year.headline && <p className="timeline-headline">{year.headline}</p>}
+            {year.note && <p className="timeline-note">{year.note}</p>}
             <Events events={year.events.slice(0, SHOWN_PER_YEAR)} />
             {year.events.length > SHOWN_PER_YEAR && (
               <details>

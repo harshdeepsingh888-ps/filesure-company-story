@@ -49,6 +49,13 @@ export default function DataIssues({ report }: { report: Report }) {
           </ul>
         </div>
       )}
+
+      {report.alsoChecked.length > 0 && (
+        <p className="also-checked">
+          <strong>Also checked:</strong> {report.alsoChecked.join(", ")}. No problems found. CIN and period end dates
+          are not part of these files, so we could not check them.
+        </p>
+      )}
     </section>
   );
 }

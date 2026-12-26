@@ -24,6 +24,8 @@ It opens with the sample file, Tarangini Packaging Private Limited (a made-up co
 | Filings are not in date order | Cleaned | Sorted by financial year, then filing date. |
 | Accounts use rupees, lakhs and crores | Cleaned | Converted to rupees before comparing years. |
 
+Also checked, with no problems found: name spellings, directors named after leaving, filing dates against financial years, and numbers stored as text. The file has no CIN or period end dates, so those could not be checked.
+
 A unit is corrected only when revenue is more than 20 times out of line with the years on both sides, and exactly one other unit makes both revenue and profit fit. Otherwise the figure is flagged and left as filed.
 
 ## Main decisions
@@ -31,6 +33,8 @@ A unit is corrected only when revenue is more than 20 times out of line with the
 - **Next.js, static export:** I use Next.js daily. The page needs no server or API routes, so it builds to plain files.
 - **Timeline runs oldest first:** it is the company's story, so it starts at incorporation.
 - **FY 2020-21 is shown as a gap:** guessing the figures would mislead anyone relying on them.
+- **FY 2016-17 is marked as a partial year:** the company was incorporated on 11 July 2016, so growth from that year to FY 2017-18 is not shown.
+- **Both charts use the same unit:** revenue and profit are side by side, so ₹ crore for both avoids misreading.
 - **Darker buttons:** the page follows filesure.in's colours, but white text on the main purple was slightly below the 4.5:1 contrast guideline, so buttons use the darker purple.
 
 ## Run it locally
@@ -59,6 +63,7 @@ npm run cleaned
 ## Where things are
 
 - `lib/clean.ts`: cleaning rules
+- `lib/checks.ts`: smaller checks (names, directors, dates, numbers as text)
 - `lib/story.ts`: verdict and timeline wording
 - `components/`: page sections
 - `ai-chats/`: exported AI chats from this project

@@ -7,9 +7,9 @@ import { formatInr } from "@/lib/format";
 const PLOT_HEIGHT = 130; // px, for the tallest bar (plus the deepest loss)
 const LABEL_SPACE = 20; // px, room for the number above or below a bar
 
-type Props = { title: string; years: Year[]; field: "revenue" | "profit" };
+type Props = { title: string; years: Year[]; field: "revenue" | "profit"; unit: { name: string; size: number } };
 
-export default function BarChart({ title, years, field }: Props) {
+export default function BarChart({ title, years, field, unit }: Props) {
   // Hover, tap or tab to a year to see its full figure above the bars.
   const [activeFy, setActiveFy] = useState(years.at(-1)!.fy);
   const active = years.find((year) => year.fy === activeFy) ?? years.at(-1)!;
@@ -29,17 +29,16 @@ export default function BarChart({ title, years, field }: Props) {
   const zeroLine = LABEL_SPACE + highest * pxPerRupee; // px from the top
   const height = PLOT_HEIGHT + LABEL_SPACE + spaceBelow;
 
-  const biggest = Math.max(highest, -lowest);
-  const [unitName, unitSize] = biggest >= 2e7 ? ["crore", 1e7] : biggest >= 1e5 ? ["lakh", 1e5] : ["", 1];
   const short = (value: number) => {
-    const digits = field === "revenue" && unitSize === 1e7 ? 2 : 1;
-    return (value / unitSize).toLocaleString("en-IN", { maximumFractionDigits: digits });
+    const digits = unit.name === "crore" ? 2 : 1;
+    const text = (value / unit.size).toLocaleString("en-IN", { maximumFractionDigits: digits });
+    return value !== 0 && Number(text) === 0 ? "~0" : text; // too small to show in this unit
   };
 
   return (
     <figure className="chart">
       <figcaption>
-        <h3>{title} <small>₹{unitName && ` ${unitName}`}</small></h3>
+        <h3>{title} <small>₹{unit.name && ` ${unit.name}`}</small></h3>
         <p aria-live="polite">{readout(active, field)}</p>
       </figcaption>
 
@@ -96,5 +95,6 @@ function readout(year: Year, field: "revenue" | "profit"): string {
   const growth = year.revenueGrowthPct;
   const change = field === "revenue" && growth !== null ? `, ${growth >= 0 ? "up" : "down"} ${Math.abs(growth)}%` : "";
   const note = year.status === "corrected" ? " (unit corrected)" : year.status === "flagged" ? " (check this figure)" : "";
-  return `FY ${year.fy}: ${amount}${change}${note}`;
+  const partial = year.partialFrom ? " (partial year)" : "";
+  return `FY ${year.fy}${partial}: ${amount}${change}${note}`;
 }

@@ -34,7 +34,7 @@ export default function KeyNumbers({ report }: { report: Report }) {
             )}
           </dd>
           <dd className="stat-note">
-            {growth === null ? "No accounts for the year before" : `On FY ${before!.fy}`}
+            {growth !== null ? `On FY ${before!.fy}` : before?.partialFrom ? `FY ${before.fy} was a partial year` : "No accounts for the year before"}
             {before?.status === "corrected" && ", where we corrected the unit"}
             {sinceSafeYear && <span>{sinceSafeYear}</span>}
           </dd>

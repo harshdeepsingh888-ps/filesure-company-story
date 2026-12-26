@@ -1,6 +1,6 @@
 // Turns the cleaned report into the words on the page. Fixed rules, no AI text.
 import { toRupees } from "./clean";
-import { formatInr } from "./format";
+import { formatDate, formatInr } from "./format";
 import type { Filing, Report, Unit, Year } from "./types";
 
 // ---------- Verdict ----------
@@ -24,7 +24,10 @@ function judge(report: Report, latest: Year): string {
   const revenue = `${formatInr(latest.revenue!)} in FY ${latest.fy}`;
 
   if (growth === null) {
-    return `${profitable ? "Profitable" : "Not profitable"}: revenue was ${revenue}. There is no year just before it to measure growth.`;
+    const why = report.years.at(-2)?.partialFrom
+      ? "The year before was a partial year, so we don't show growth."
+      : "There is no year just before it to measure growth.";
+    return `${profitable ? "Profitable" : "Not profitable"}: revenue was ${revenue}. ${why}`;
   }
   if (growth > 0) {
     return `${profitable ? "Growing and profitable" : "Growing, but not profitable"}: revenue reached ${revenue}, up ${growth}%${mark}.`;
@@ -57,7 +60,7 @@ export function growthSinceSafeYear(years: Year[]): string | null {
   if (!latest || !before || latest.status !== "reported") return null;
   if (before.status !== "corrected" && before.status !== "flagged") return null;
 
-  const safe = years.slice(0, -2).findLast((year) => year.status === "reported" && year.revenue! > 0);
+  const safe = years.slice(0, -2).findLast((year) => year.status === "reported" && !year.partialFrom && year.revenue! > 0);
   if (!safe) return null;
   const change = Math.round((latest.revenue! / safe.revenue! - 1) * 1000) / 10;
   return `${change >= 0 ? "Up" : "Down"} ${Math.abs(change)}% since FY ${safe.fy}, using only figures as filed`;
@@ -71,7 +74,7 @@ export type TimelineEvent = {
   tag: string | null;
   milestone: boolean; // something that happened, rather than a yearly filing
 };
-export type TimelineYear = { fy: string; missing: boolean; headline: string | null; events: TimelineEvent[] };
+export type TimelineYear = { fy: string; missing: boolean; partial: boolean; headline: string | null; note: string | null; events: TimelineEvent[] };
 
 export function buildTimeline(report: Report): TimelineYear[] {
   const ordered = placeDisputed(report.filings);
@@ -89,7 +92,9 @@ export function buildTimeline(report: Report): TimelineYear[] {
     return {
       fy,
       missing: year?.status === "missing",
+      partial: Boolean(year?.partialFrom),
       headline: year ? yearHeadline(year, report.years) : null,
+      note: year ? partialYearNote(year, report.years) : null,
       events: byFy.get(fy)!.map((filing) => ({
         filing,
         text: describe(filing, year),
@@ -110,6 +115,18 @@ function placeDisputed(filings: Filing[]): Filing[] {
   return ordered;
 }
 
+/** "11 Jul 2016 to 31 Mar 2017" */
+export function partialPeriod(year: Year): string {
+  return `${formatDate(year.partialFrom!)} to 31 Mar ${Number(year.fy.slice(0, 4)) + 1}`;
+}
+
+function partialYearNote(year: Year, years: Year[]): string | null {
+  if (year.partialFrom) return `Covers only ${partialPeriod(year)}, because the company was incorporated partway through the year.`;
+  const before = years[years.indexOf(year) - 1];
+  if (!before?.partialFrom || year.status === "missing") return null;
+  return `Growth is not shown, because FY ${before.fy} was a partial year.`;
+}
+
 function yearHeadline(year: Year, years: Year[]): string {
   if (year.status === "missing") return "No accounts in this data";
 
@@ -120,6 +137,7 @@ function yearHeadline(year: Year, years: Year[]): string {
 
   let text: string;
   if (!last) text = `First accounts show revenue of ${revenue}`;
+  else if (last.partialFrom && years.indexOf(last) === years.indexOf(year) - 1) text = `Revenue of ${revenue} in the first full year`;
   else if (growth === null) text = `Revenue of ${revenue}, against ${formatInr(last.revenue!)} in FY ${last.fy}`;
   else if (growth >= 100) text = `Revenue grew ${(1 + growth / 100).toFixed(1)} times to ${revenue}`;
   else if (growth > 0) text = `Revenue up ${growth}% to ${revenue}`;

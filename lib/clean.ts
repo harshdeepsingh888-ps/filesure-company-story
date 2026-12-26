@@ -1,3 +1,4 @@
+import { runSmallerChecks } from "./checks";
 import { formatDate, formatInr } from "./format";
 import type { CleanResult, Filing, Issue, Skipped, Unit, Year } from "./types";
 
@@ -29,9 +30,11 @@ export function cleanFilings(input: unknown): CleanResult {
   const years = buildYears(filings, issues);
   fixUnits(years, issues);
   flagBigJumps(years, issues);
+  markPartialYear(filings, years);
   addGrowth(years);
   flagMissingReturns(filings, years, issues);
   flagLoanOrder(filings, issues);
+  const alsoChecked = runSmallerChecks(input.filings, filings, issues);
   const unreadLatest = flagUnreadLatest(skipped, filings, years, issues);
 
   const finalIssues = markGrowthIssues(issues, years);
@@ -44,6 +47,7 @@ export function cleanFilings(input: unknown): CleanResult {
       filings,
       years,
       issues: finalIssues,
+      alsoChecked,
       skipped,
       unreadLatest,
       issueCount: counted.length,
@@ -246,6 +250,7 @@ function buildYears(filings: Filing[], issues: NewIssue[]): Year[] {
       revenueGrowthPct: null,
       statedUnit: unit,
       usedUnit: unit,
+      partialFrom: null,
     });
   }
 
@@ -301,6 +306,7 @@ function missingYear(fy: string): Year {
     revenueGrowthPct: null,
     statedUnit: null,
     usedUnit: null,
+    partialFrom: null,
   };
 }
 
@@ -406,8 +412,17 @@ function isInLine(a: number, b: number): boolean {
 
 // ---------- Step 5: growth, and checks across filings ----------
 
+/** A company incorporated in July has only July to March in its first year. */
+function markPartialYear(filings: Filing[], years: Year[]) {
+  const started = filings.find((filing) => filing.form === "Incorporation")?.filed;
+  if (!started || started.endsWith("-04-01")) return; // 1 April is a full year
+  const first = years.find((year) => year.fy === fyOfDate(started));
+  if (first && first.status !== "missing") first.partialFrom = started;
+}
+
 function addGrowth(years: Year[]) {
   for (let i = 1; i < years.length; i++) {
+    if (years[i - 1].partialFrom) continue; // part of a year against a full one isn't growth
     const before = years[i - 1].revenue; // null for a missing year
     const now = years[i].revenue;
     if (before === null || now === null || before <= 0) continue;

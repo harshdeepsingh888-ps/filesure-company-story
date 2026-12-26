@@ -158,6 +158,7 @@ th:first-child, .table-gap { text-align: left; }
 .timeline-year.missing::before { background: #fff; border: 2px solid var(--brand); }
 .timeline-year h3 { font-size: 13px; font-weight: 500; color: var(--brand-dark); }
 .timeline-headline { font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--heading); }
+.timeline-note { margin-top: 2px; font-size: 13px; color: var(--muted); }
 .timeline-year ul { display: grid; gap: 10px; margin-top: 10px; }
 .event { font-size: 14px; border-radius: 6px; }
 .event-meta { font-size: 13px; color: var(--muted); }
@@ -169,6 +170,7 @@ th:first-child, .table-gap { text-align: left; }
 .issue { display: grid; gap: 6px; margin-top: 14px; padding: 16px; font-size: 14px; }
 .issue-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .issue-filings { font-size: 13px; color: var(--muted); }
+.also-checked { margin-top: 14px; font-size: 14px; }
 .cleaned-list { display: grid; gap: 6px; }
 
 /* Very narrow phones: fit nine years without scrolling */

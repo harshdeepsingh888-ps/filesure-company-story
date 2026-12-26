@@ -20,9 +20,10 @@ export type Year = {
   filingId: string | null;
   revenue: number | null;
   profit: number | null;
-  revenueGrowthPct: number | null; // null when there is no year just before it
+  revenueGrowthPct: number | null; // null when there is no full year just before it
   statedUnit: Unit | null;
   usedUnit: Unit | null;
+  partialFrom: string | null; // the incorporation date, if the company started partway through this year
 };
 
 export type Issue = {
@@ -50,6 +51,7 @@ export type Report = {
   filings: Filing[]; // oldest first
   years: Year[]; // oldest first, with gaps kept in
   issues: Issue[];
+  alsoChecked: string[]; // smaller checks that found nothing wrong
   skipped: Skipped[];
   unreadLatest: string | null; // e.g. "FY 2023-24 accounts", if the newest ones were skipped
   issueCount: number; // corrected + flagged, for the verdict line

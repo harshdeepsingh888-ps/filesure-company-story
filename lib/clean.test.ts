@@ -48,6 +48,16 @@ describe("the Tarangini file", () => {
     expect(report.years.filter((y) => y.status === "flagged")).toEqual([]);
   });
 
+  test("2016-17 is a partial year, so 2017-18 has no growth figure", () => {
+    expect(report.years.filter((y) => y.partialFrom).map((y) => [y.fy, y.partialFrom])).toEqual([["2016-17", "2016-07-11"]]);
+    expect(year("2017-18").revenueGrowthPct).toBeNull();
+    expect(year("2018-19").revenueGrowthPct).toBe(122.7);
+  });
+
+  test("passes all four smaller checks", () => {
+    expect(report.alsoChecked).toHaveLength(4);
+  });
+
   test("no growth figure is calculated across the gap", () => {
     expect(year("2021-22").revenueGrowthPct).toBeNull();
     expect(year("2024-25").revenueGrowthPct).toBe(26.2);
@@ -102,6 +112,42 @@ describe("the 20x unit rule", () => {
     const report = clean(accounts({ revenue: 400, profit: 30 }, { revenue: 500, profit: 35 }, { revenue: 6, profit: 0.4 }));
     expect(report.years[2]).toMatchObject({ status: "flagged", revenue: 6 * LAKH });
     expect(report.growthIssueCount).toBe(1);
+  });
+});
+
+describe("smaller checks", () => {
+  const start = { id: "S1", form: "Incorporation", filed: "2016-04-01", directors: ["Asha Nair", "Ravi Shah"] };
+  const rules = (...filings: unknown[]) => clean([start, ...filings]).issues.map((issue) => issue.rule);
+
+  test("a name spelled differently is flagged", () => {
+    expect(rules({ id: "S2", form: "Director left", filed: "2018-05-01", name: "Ravi Shaah" })).toEqual(["name-mismatch"]);
+    expect(rules({ id: "S2", form: "Director left", filed: "2018-05-01", name: "Ravi Shah" })).toEqual([]);
+  });
+
+  test("a director named after leaving is flagged, unless they rejoined", () => {
+    const left = { id: "S2", form: "Director left", filed: "2018-05-01", name: "Ravi Shah" };
+    const joined = { id: "S3", form: "Director joined", filed: "2019-05-01", name: "Ravi Shah" };
+    const named = { id: "S4", form: "Board change", filed: "2020-05-01", directors: ["Ravi Shah"] };
+    expect(rules(left, named)).toEqual(["director-after-leaving"]);
+    expect(rules(left, joined, named)).toEqual([]);
+  });
+
+  test("accounts filed before their year ended are flagged", () => {
+    const [a] = accounts({ revenue: 100, profit: 5 });
+    expect(rules({ ...a, id: "S2", filed: "2016-03-30" })).toContain("filed-before-year-end");
+  });
+
+  test("numbers stored as text are flagged and left out of the all-clear", () => {
+    const report = clean([start, { id: "S2", form: "Share allotment", filed: "2018-05-01", raised_inr: "45,00,000" }]);
+    expect(report.issues.map((issue) => issue.rule)).toEqual(["number-as-text"]);
+    expect(report.alsoChecked).not.toContain("numbers stored as text");
+  });
+
+  test("a company incorporated on 1 April has a full first year", () => {
+    const [, b, c] = accounts({ revenue: 1, profit: 1 }, { revenue: 100, profit: 5 }, { revenue: 120, profit: 6 });
+    const report = clean([start, { ...b, id: "S2" }, { ...c, id: "S3" }]);
+    expect(report.years.map((y) => y.partialFrom)).toEqual([null, null]);
+    expect(report.years[1].revenueGrowthPct).toBe(20);
   });
 });
 
