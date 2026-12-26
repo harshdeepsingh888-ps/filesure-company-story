@@ -7,7 +7,8 @@
     "build": "next build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "cleaned": "tsx scripts/show-cleaned.ts"
+    "cleaned": "tsx scripts/show-cleaned.ts",
+    "chats": "tsx scripts/chats-to-markdown.ts"
   },
   "dependencies": {
     "next": "^16.5.3",

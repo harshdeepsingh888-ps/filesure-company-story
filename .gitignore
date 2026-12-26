@@ -5,3 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 .env*
+
+# Raw Claude Code sessions: they have account IDs and personal details
+ai-chats/*.jsonl
