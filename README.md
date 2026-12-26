@@ -1,6 +1,6 @@
 # Company story from MCA filings
 
-**Live link:** _to be added after deploying_
+**Live link:** https://filesure-company-story-mauve.vercel.app
 
 This page reads a JSON file of a company's MCA filings and shows a one-line verdict, key numbers, revenue and profit charts, a timeline and the problems found in the data.
 
